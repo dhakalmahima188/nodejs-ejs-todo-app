@@ -1,0 +1,34 @@
+<!-- views/todos/index.ejs -->
+<%- include('../partials/header') %>
+
+<h2>My Todos</h2>
+
+<div class="filter-nav">
+  <a href="/todos" class="<%= activeFilter === 'all' ? 'active' : '' %>">All</a>
+  <a href="/todos?status=active" class="<%= activeFilter === 'active' ? 'active' : '' %>">Active</a>
+  <a href="/todos?status=completed" class="<%= activeFilter === 'completed' ? 'active' : '' %>">Completed</a>
+</div>
+
+<% if (todos && todos.length > 0) { %>
+  <% todos.forEach(function(todo) { %>
+    <div class="todo-item <%= todo.completed ? 'completed' : '' %>">
+      <h3><a href="/todos/<%= todo.id %>"><%= todo.title %></a></h3>
+      <p><%= todo.description %></p>
+      <p>Created: <%= todo.createdAt.toDateString() %></p>
+      <p>
+        Status: <%= todo.completed ? 'Completed' : 'Active' %>
+        <form action="/todos/<%= todo.id %>/toggle?_method=PATCH" method="POST" style="display: inline;">
+          <button type="submit" class="btn btn-success">Toggle Status</button>
+        </form>
+      </p>
+      <a href="/todos/<%= todo.id %>/edit" class="btn">Edit</a>
+      <form action="/todos/<%= todo.id %>?_method=DELETE" method="POST" style="display: inline;">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+      </form>
+    </div>
+  <% }); %>
+<% } else { %>
+  <p>No todos found. <a href="/todos/create">Create one</a>!</p>
+<% } %>
+
+<%- include('../partials/footer') %>
